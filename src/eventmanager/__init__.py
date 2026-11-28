@@ -40,6 +40,12 @@ app: Flask = Flask(__name__)
 event: Event = Event()
 
 
+CSS = """
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<style>
+</style>
+"""
+
 @app.route("/")
 def index():
     return redirect("/api/match")
@@ -68,10 +74,11 @@ def qr_code():
 
 @app.route("/api/register", methods=["GET"])
 def register():
-    return """
+    return f"""
     <!DOCTYPE html>
     <html>
     <head><title>Register</title></head>
+    {CSS}
     <body>
         <h2>Register</h2>
         <form action='/api/submit' method='POST'>
@@ -94,6 +101,7 @@ def submit():
     <!DOCTYPE hmtl>
     <html>
     <head><title>Success</title></head>
+    {CSS}
     <body>
         <h2 style='color: green;'>Thank You!</h2>
         <p><b>{name}</b> has been registered successfully.</p>
@@ -179,9 +187,10 @@ def force_match():
 @app.route("/api/match", methods=["GET", "POST"])
 def match():
     if not event.rounds:
-        return """
+        return f"""
         <!DOCTYPE html>
         <html>
+        {CSS}
         <body>
             <h2>No Active Tournament</h2>
             <p>Please register participants first, then visit <b>/api/randomize</b>.</p>
@@ -221,10 +230,11 @@ def match():
 
         return redirect("/api/match")
 
-    html = """
+    html = f"""
     <!DOCTYPE html>
     <html>
     <head><title>Tournament Dashboard</title></head>
+    {CSS}
     <body>
         <h2>Tournament Dashboard</h2>
         <p><a href='/api/qr' target='_blank'>View QR Code for Registration</a></p>
